@@ -1,0 +1,280 @@
+[
+ {
+  "src": "DSC_5444.jpg",
+  "layout": "cover",
+  "fx": 0.725,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5454.jpg",
+  "layout": "cover",
+  "fx": 0.207,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_30_40"
+ },
+ {
+  "src": "DSC_5502.jpg",
+  "layout": "cover",
+  "fx": 0.493,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5506.jpg",
+  "layout": "cover",
+  "fx": 0.43,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_30_445"
+ },
+ {
+  "src": "DSC_5515.jpg",
+  "layout": "cover",
+  "fx": 0.594,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5527.jpg",
+  "layout": "cover",
+  "fx": 0.285,
+  "chapter": ""
+ },
+ {
+  "kind": "stack",
+  "top": "v3_31_445",
+  "bottom": "v3_33_40"
+ },
+ {
+  "src": "DSC_5546.jpg",
+  "layout": "cover",
+  "fx": 0.616,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5554.jpg",
+  "layout": "cover",
+  "fx": 0.46,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_34_40"
+ },
+ {
+  "src": "DSC_5580.jpg",
+  "layout": "cover",
+  "fx": 0.508,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5585.jpg",
+  "layout": "cover",
+  "fx": 0.114,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_35_445"
+ },
+ {
+  "src": "DSC_5588.jpg",
+  "layout": "cover",
+  "fx": 0.61,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5590.jpg",
+  "layout": "cover",
+  "fx": 0.582,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_36_40"
+ },
+ {
+  "src": "DSC_5599.jpg",
+  "layout": "cover",
+  "fx": 0.443,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5615.jpg",
+  "layout": "cover",
+  "fx": 0.356,
+  "chapter": ""
+ },
+ {
+  "kind": "stack",
+  "top": "v3_37_445",
+  "bottom": "v3_38_445"
+ },
+ {
+  "src": "DSC_5692.jpg",
+  "layout": "contain",
+  "fx": 0.466,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5694.jpg",
+  "layout": "contain",
+  "fx": 0.585,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_41_40"
+ },
+ {
+  "src": "DSC_5703.jpg",
+  "layout": "cover",
+  "fx": 0.466,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_41_850"
+ },
+ {
+  "src": "DSC_5711.jpg",
+  "layout": "cover",
+  "fx": 0.562,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5721.jpg",
+  "layout": "cover",
+  "fx": 0.675,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_42_445"
+ },
+ {
+  "src": "DSC_5725.jpg",
+  "layout": "cover",
+  "fx": 0.616,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5730.jpg",
+  "layout": "cover",
+  "fx": 0.242,
+  "chapter": ""
+ },
+ {
+  "kind": "stack",
+  "top": "v3_43_40",
+  "bottom": "v3_44_40"
+ },
+ {
+  "src": "DSC_5733.jpg",
+  "layout": "cover",
+  "fx": 0.664,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5745.jpg",
+  "layout": "cover",
+  "fx": 0.441,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_45_445"
+ },
+ {
+  "src": "DSC_5752.jpg",
+  "layout": "cover",
+  "fx": 0.528,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5759.jpg",
+  "layout": "cover",
+  "fx": 0.444,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_46_40"
+ },
+ {
+  "src": "DSC_5765.jpg",
+  "layout": "cover",
+  "fx": 0.407,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5789.jpg",
+  "layout": "cover",
+  "fx": 0.679,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_46_850"
+ },
+ {
+  "src": "DSC_5793.jpg",
+  "layout": "cover",
+  "fx": 0.778,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5800.jpg",
+  "layout": "cover",
+  "fx": 0.365,
+  "chapter": ""
+ },
+ {
+  "kind": "stack",
+  "top": "v3_47_445",
+  "bottom": "v3_48_40"
+ },
+ {
+  "src": "DSC_5813.jpg",
+  "layout": "cover",
+  "fx": 0.546,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5833.jpg",
+  "layout": "cover",
+  "fx": 0.754,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v3_48_850"
+ },
+ {
+  "src": "DSC_5837.jpg",
+  "layout": "cover",
+  "fx": 0.581,
+  "chapter": ""
+ },
+ {
+  "kind": "closing",
+  "variant": "tamat",
+  "dur": 120,
+  "photo": "DSC_4549.jpg"
+ },
+ {
+  "kind": "closing",
+  "variant": "tahniah",
+  "dur": 180,
+  "clip": "end_court"
+ },
+ {
+  "kind": "closing",
+  "variant": "terima",
+  "dur": 180,
+  "photo": "DSC_5673.jpg"
+ }
+]

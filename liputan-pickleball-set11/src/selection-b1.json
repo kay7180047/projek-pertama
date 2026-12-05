@@ -1,0 +1,290 @@
+[
+ {
+  "src": "DSC_4508.jpg",
+  "layout": "cover",
+  "fx": 0.588,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4516.jpg",
+  "layout": "cover",
+  "fx": 0.621,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_0_40"
+ },
+ {
+  "src": "DSC_4526.jpg",
+  "layout": "contain",
+  "fx": 0.692,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4561.jpg",
+  "layout": "cover",
+  "fx": 0.491,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_0_850"
+ },
+ {
+  "src": "DSC_4564.jpg",
+  "layout": "cover",
+  "fx": 0.4,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4569.jpg",
+  "layout": "cover",
+  "fx": 0.221,
+  "chapter": ""
+ },
+ {
+  "kind": "stack",
+  "top": "v1_1_40",
+  "bottom": "v1_1_445"
+ },
+ {
+  "src": "DSC_4604.jpg",
+  "layout": "cover",
+  "fx": 0.516,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4628.jpg",
+  "layout": "cover",
+  "fx": 0.524,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_2_40"
+ },
+ {
+  "src": "DSC_4651.jpg",
+  "layout": "cover",
+  "fx": 0.665,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4665.jpg",
+  "layout": "cover",
+  "fx": 0.523,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_2_850"
+ },
+ {
+  "src": "DSC_4676.jpg",
+  "layout": "cover",
+  "fx": 0.897,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4687.jpg",
+  "layout": "cover",
+  "fx": 0.39,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_3_445"
+ },
+ {
+  "src": "DSC_4706.jpg",
+  "layout": "cover",
+  "fx": 0.514,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4719.jpg",
+  "layout": "cover",
+  "fx": 0.532,
+  "chapter": ""
+ },
+ {
+  "kind": "stack",
+  "top": "v1_3_1255",
+  "bottom": "v1_3_2065"
+ },
+ {
+  "src": "DSC_4763.jpg",
+  "layout": "cover",
+  "fx": 0.433,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4769.jpg",
+  "layout": "cover",
+  "fx": 0.188,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_4_40"
+ },
+ {
+  "src": "DSC_4780.jpg",
+  "layout": "cover",
+  "fx": 0.868,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4806.jpg",
+  "layout": "cover",
+  "fx": 0.524,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_4_850"
+ },
+ {
+  "src": "DSC_4821.jpg",
+  "layout": "cover",
+  "fx": 0.458,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4839.jpg",
+  "layout": "cover",
+  "fx": 0.205,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4851.jpg",
+  "layout": "cover",
+  "fx": 0.44,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_4_1660"
+ },
+ {
+  "src": "DSC_4874.jpg",
+  "layout": "cover",
+  "fx": 0.771,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4886.jpg",
+  "layout": "cover",
+  "fx": 0.491,
+  "chapter": ""
+ },
+ {
+  "kind": "stack",
+  "top": "v1_4_2470",
+  "bottom": "v1_5_445"
+ },
+ {
+  "src": "DSC_4901.jpg",
+  "layout": "cover",
+  "fx": 0.343,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4908.jpg",
+  "layout": "cover",
+  "fx": 0.347,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_5_1255"
+ },
+ {
+  "src": "DSC_4914.jpg",
+  "layout": "cover",
+  "fx": 0.558,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4937.jpg",
+  "layout": "cover",
+  "fx": 0.452,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_5_1660"
+ },
+ {
+  "src": "DSC_4952.jpg",
+  "layout": "cover",
+  "fx": 0.443,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_4974.jpg",
+  "layout": "cover",
+  "fx": 0.486,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_6_445"
+ },
+ {
+  "src": "DSC_4992.jpg",
+  "layout": "cover",
+  "fx": 0.754,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5002.jpg",
+  "layout": "cover",
+  "fx": 0.389,
+  "chapter": ""
+ },
+ {
+  "kind": "stack",
+  "top": "v1_7_445",
+  "bottom": "v1_8_445"
+ },
+ {
+  "src": "DSC_5006.jpg",
+  "layout": "cover",
+  "fx": 0.959,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5019.jpg",
+  "layout": "cover",
+  "fx": 0.477,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_8_1255"
+ },
+ {
+  "src": "DSC_5031.jpg",
+  "layout": "cover",
+  "fx": 0.734,
+  "chapter": ""
+ },
+ {
+  "src": "DSC_5036.jpg",
+  "layout": "cover",
+  "fx": 0.791,
+  "chapter": ""
+ },
+ {
+  "kind": "wide",
+  "clip": "v1_8_1660"
+ },
+ {
+  "src": "DSC_5044.jpg",
+  "layout": "cover",
+  "fx": 0.542,
+  "chapter": ""
+ }
+]
