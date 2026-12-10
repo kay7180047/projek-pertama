@@ -9,7 +9,7 @@ export const NAVY = '#07143A';
 const ASPECT = 1.5011; // semua gambar 3:2 (Nikon Z8)
 export const FONT = "'Inter', 'Inter Display', sans-serif";
 
-export type Item = {src: string; layout: 'cover' | 'contain'; fx: number; chapter: string};
+export type Item = {src: string; layout: 'cover' | 'contain'; fx: number; chapter: string; dur?: number};
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 

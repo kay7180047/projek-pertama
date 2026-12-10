@@ -34,15 +34,16 @@ const LogoCover: React.FC = () => {
   );
 };
 
-export type Interlude = {kind: 'wide'; clip: string} | {kind: 'stack'; top: string; bottom: string};
-export type Closing = {kind: 'closing'; variant: 'tamat' | 'tahniah' | 'terima'; dur: number; photo?: string; clip?: string};
+export type Interlude = {kind: 'wide'; clip: string} | {kind: 'stack'; top: string; bottom: string} | {kind: 'pair'; top: string; bottom: string};
+export type Closing = {kind: 'closing'; variant: 'tamat' | 'tahniah' | 'terima' | 'johan' | 'winner'; dur: number; photo?: string; clip?: string; dir?: string; ratio?: number; rank?: string; team?: string; prize?: string};
 export type Entry = Item | Interlude | Closing;
 const isClosing = (e: Entry): e is Closing => (e as Closing).kind === 'closing';
 const isInterlude = (e: Entry): e is Interlude => {
   const k = (e as Interlude).kind;
-  return k === 'wide' || k === 'stack';
+  return k === 'wide' || k === 'stack' || k === 'pair';
 };
-export const durOf = (e: Entry) => (isClosing(e) ? e.dur : isInterlude(e) ? VID_DUR : CLEAN_DUR);
+export const PAIR_DUR = 150; // dua gambar berlapis 5s
+export const durOf = (e: Entry) => (isClosing(e) ? e.dur : isInterlude(e) ? (e.kind === 'pair' ? PAIR_DUR : VID_DUR) : (e as Item).dur ?? CLEAN_DUR);
 export const totalOf = (items: Entry[]) => items.reduce((a, e) => a + durOf(e), 0);
 
 const Flash: React.FC<{peak?: number}> = ({peak = 0.6}) => {
@@ -94,6 +95,30 @@ const StackSlide: React.FC<{top: string; bottom: string}> = ({top, bottom}) => {
   );
 };
 
+// Dua gambar pegun landskap (3:2) berlapis, masuk dari kiri dan kanan; latar = gambar atas dikaburkan.
+const PairSlide: React.FC<{top: string; bottom: string}> = ({top, bottom}) => {
+  const f = useCurrentFrame();
+  const t = Easing.out(Easing.cubic)(Math.min(1, f / 16));
+  const t2 = Easing.out(Easing.cubic)(Math.min(1, Math.max(0, (f - 8) / 16)));
+  const z = interpolate(f, [0, VID_DUR], [1, 1.04]);
+  const box = (src: string, y: number, dx: number, p: number, zz: number) => (
+    <div style={{position: 'absolute', left: 0, top: y, width: 1080, height: 720, overflow: 'hidden', transform: `translateX(${(1 - p) * dx}px)`, boxShadow: '0 20px 70px rgba(0,0,0,0.55)'}}>
+      <Img src={staticFile(`photos-hd/${src}`)} style={{width: 1080, height: 720, objectFit: 'cover', transform: `scale(${zz})`}} />
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{background: NAVY, overflow: 'hidden'}}>
+      <Img src={staticFile(`photos-hd/${top}`)} style={{position: 'absolute', left: -240, top: -60, width: 1560, height: 2040, objectFit: 'cover', filter: 'blur(40px) brightness(0.45) saturate(1.3)'}} />
+      <AbsoluteFill style={{background: 'rgba(4,10,35,0.3)'}} />
+      {box(top, 100, -1080, t, z)}
+      {box(bottom, 850, 1080, t2, 2 - z)}
+      <div style={{position: 'absolute', left: 0, top: 820 , width: 1080 * t, height: 4, background: LIME}} />
+      <div style={{position: 'absolute', right: 0, top: 1570, width: 1080 * t2, height: 4, background: LIME}} />
+      <Flash peak={0.45} />
+    </AbsoluteFill>
+  );
+};
+
 // ---- Babak penutup liga: TAMAT -> TAHNIAH (4 pasukan layak) -> TERIMA KASIH (semua pasukan) ----
 const rise = (f: number, d: number) => {
   const t = Easing.out(Easing.cubic)(Math.min(1, Math.max(0, (f - d) / 16)));
@@ -117,14 +142,40 @@ const Confetti: React.FC = () => {
   );
 };
 
+const WinnerSlide: React.FC<{c: Closing}> = ({c}) => {
+  const f = useCurrentFrame();
+  const H = 1080 * (c.ratio ?? 1.7778);
+  const z = interpolate(f, [0, c.dur], [1, 1.06]);
+  const up = Easing.out(Easing.cubic)(Math.min(1, Math.max(0, (f - 6) / 16)));
+  return (
+    <AbsoluteFill style={{background: NAVY, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '50% 70%'}}>
+        <Img src={staticFile(`winners/${c.photo}`)} style={{position: 'absolute', left: 0, top: H > 1920 ? 1920 - H : (1920 - H) / 2, width: 1080, height: H}} />
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 560, background: 'linear-gradient(rgba(4,10,35,0), rgba(4,10,35,0.88))'}} />
+      <div style={{position: 'absolute', left: 56, bottom: 240, fontFamily: FONT, color: 'white', opacity: up, transform: `translateY(${(1 - up) * 40}px)`}}>
+        <div style={{fontSize: 96, fontWeight: 900, letterSpacing: 2, lineHeight: 1, color: LIME}}>{c.rank}</div>
+        <div style={{fontSize: 48, fontWeight: 800, letterSpacing: 2, marginTop: 8}}>{c.team}</div>
+      </div>
+      <Flash peak={0.4} />
+    </AbsoluteFill>
+  );
+};
+
 const ClosingCard: React.FC<{c: Closing}> = ({c}) => {
   const f = useCurrentFrame();
+  if (c.variant === 'winner') return <WinnerSlide c={c} />;
   const common = {fontFamily: FONT, color: 'white', textAlign: 'center' as const, position: 'absolute' as const, left: 0, right: 0};
   const bar = Easing.out(Easing.cubic)(Math.min(1, Math.max(0, (f - 14) / 20)));
   return (
     <AbsoluteFill style={{background: NAVY, overflow: 'hidden'}}>
-      {c.photo ? (
-        <Slide it={{src: c.photo, layout: 'contain', fx: 0.5, chapter: ''}} k={0} dur={c.dur} photoDir="photos-hd" />
+      {c.variant === 'johan' && c.photo ? (
+        <>
+          <Img src={staticFile(`winners/${c.photo}`)} style={{position: 'absolute', left: -60, top: -60, width: 1200, height: 2133, objectFit: 'cover', filter: 'blur(34px) brightness(0.4) saturate(1.2)'}} />
+          <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, rgba(215,242,58,0.18), rgba(4,10,35,0.6) 72%)'}} />
+        </>
+      ) : c.photo ? (
+        <Slide it={{src: c.photo, layout: 'contain', fx: 0.5, chapter: ''}} k={0} dur={c.dur} photoDir={c.dir ?? 'photos-hd'} />
       ) : (
         <>
           <OffthreadVideo src={staticFile(`clips/${c.clip}.mp4`)} muted style={{position: 'absolute', left: -240, top: -60, width: 1560, height: 2040, objectFit: 'cover', filter: 'blur(36px) brightness(0.42) saturate(1.3)'}} />
@@ -146,6 +197,17 @@ const ClosingCard: React.FC<{c: Closing}> = ({c}) => {
           <div style={{...common, top: 520, fontSize: 480, fontWeight: 900, lineHeight: 1, color: LIME, textShadow: '0 12px 50px rgba(0,0,0,0.5)', ...rise(f, 10)}}>4</div>
           <div style={{...common, top: 1040, fontSize: 70, fontWeight: 900, letterSpacing: 2, lineHeight: 1.1, ...rise(f, 18)}}>PASUKAN LAYAK KE</div>
           <div style={{...common, top: 1130, fontSize: 70, fontWeight: 900, letterSpacing: 2, lineHeight: 1.1, color: LIME, ...rise(f, 24)}}>PUSINGAN SETERUSNYA</div>
+        </>
+      )}
+      {c.variant === 'johan' && (
+        <>
+          <Confetti />
+          <div style={{...common, top: 200, fontSize: 150, fontWeight: 900, letterSpacing: -2, lineHeight: 1, ...rise(f, 2)}}>TAHNIAH!</div>
+          <div style={{...common, top: 400, fontSize: 250, fontWeight: 900, letterSpacing: -4, lineHeight: 1, color: LIME, textShadow: '0 14px 60px rgba(0,0,0,0.55)', ...rise(f, 10)}}>{c.rank}</div>
+          <div style={{...common, top: 800, fontSize: 82, fontWeight: 900, letterSpacing: 2, lineHeight: 1.1, ...rise(f, 20)}}>{c.team}</div>
+          <div style={{position: 'absolute', left: 0, right: 0, top: 960, display: 'flex', justifyContent: 'center', ...rise(f, 30)}}>
+            <div style={{background: LIME, color: NAVY, fontWeight: 900, fontSize: 70, letterSpacing: 3, padding: '14px 44px', borderRadius: 60}}>{c.prize}</div>
+          </div>
         </>
       )}
       {c.variant === 'terima' && (
@@ -200,7 +262,7 @@ export const CleanReel: React.FC<{items: Entry[]}> = ({items}) => {
         off += d;
         let body: React.ReactNode;
         if (isClosing(it)) body = <ClosingCard c={it} />;
-        else if (isInterlude(it)) body = it.kind === 'wide' ? <WideSlide clip={it.clip} /> : <StackSlide top={it.top} bottom={it.bottom} />;
+        else if (isInterlude(it)) body = it.kind === 'wide' ? <WideSlide clip={it.clip} /> : it.kind === 'stack' ? <StackSlide top={it.top} bottom={it.bottom} /> : <PairSlide top={it.top} bottom={it.bottom} />;
         else body = <Slide it={it as Item} k={pk++} dur={d} photoDir="photos-hd" />;
         return (
           <Sequence key={k} from={from} durationInFrames={d} name={isClosing(it) ? `Penutup ${it.variant}` : isInterlude(it) ? `Video ${k + 1}` : `${k + 1} ${(it as Item).src}`}>

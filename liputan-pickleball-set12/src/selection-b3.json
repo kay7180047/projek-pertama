@@ -1,0 +1,292 @@
+[
+ {
+  "src": "DSC03942.jpg",
+  "layout": "cover",
+  "fx": 0.419,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "kind": "pair",
+  "top": "DSC03954.jpg",
+  "bottom": "DSC03958.jpg"
+ },
+ {
+  "src": "DSC03970.jpg",
+  "layout": "cover",
+  "fx": 0.54,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04034.jpg",
+  "layout": "cover",
+  "fx": 0.451,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04038.jpg",
+  "layout": "cover",
+  "fx": 0.502,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04040.jpg",
+  "layout": "cover",
+  "fx": 0.299,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "kind": "pair",
+  "top": "DSC04041.jpg",
+  "bottom": "DSC04042.jpg"
+ },
+ {
+  "src": "DSC04049.jpg",
+  "layout": "cover",
+  "fx": 0.36,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04052.jpg",
+  "layout": "cover",
+  "fx": 0.797,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04059.jpg",
+  "layout": "cover",
+  "fx": 0.514,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "kind": "pair",
+  "top": "DSC04062.jpg",
+  "bottom": "DSC04068.jpg"
+ },
+ {
+  "src": "DSC04075.jpg",
+  "layout": "cover",
+  "fx": 0.628,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04086.jpg",
+  "layout": "cover",
+  "fx": 0.512,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04087.jpg",
+  "layout": "cover",
+  "fx": 0.351,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04128.jpg",
+  "layout": "cover",
+  "fx": 0.547,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "kind": "pair",
+  "top": "DSC04131.jpg",
+  "bottom": "DSC04137.jpg"
+ },
+ {
+  "src": "DSC04139.jpg",
+  "layout": "cover",
+  "fx": 0.437,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04143.jpg",
+  "layout": "cover",
+  "fx": 0.4,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04148.jpg",
+  "layout": "cover",
+  "fx": 0.541,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "kind": "pair",
+  "top": "DSC04152.jpg",
+  "bottom": "DSC04154.jpg"
+ },
+ {
+  "src": "DSC04165.jpg",
+  "layout": "cover",
+  "fx": 0.643,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04175.jpg",
+  "layout": "cover",
+  "fx": 0.549,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04212.jpg",
+  "layout": "cover",
+  "fx": 0.544,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04215.jpg",
+  "layout": "cover",
+  "fx": 0.503,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "kind": "pair",
+  "top": "DSC04225.jpg",
+  "bottom": "DSC04246.jpg"
+ },
+ {
+  "src": "DSC04250.jpg",
+  "layout": "cover",
+  "fx": 0.473,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04267.jpg",
+  "layout": "cover",
+  "fx": 0.072,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04269.jpg",
+  "layout": "cover",
+  "fx": 0.669,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "kind": "pair",
+  "top": "DSC04272.jpg",
+  "bottom": "DSC04276.jpg"
+ },
+ {
+  "src": "DSC04281.jpg",
+  "layout": "cover",
+  "fx": 0.469,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04287.jpg",
+  "layout": "cover",
+  "fx": 0.636,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04295.jpg",
+  "layout": "cover",
+  "fx": 0.461,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "src": "DSC04297.jpg",
+  "layout": "cover",
+  "fx": 0.431,
+  "chapter": "",
+  "dur": 120
+ },
+ {
+  "kind": "pair",
+  "top": "DSC04310.jpg",
+  "bottom": "DSC04346.jpg"
+ },
+ {
+  "kind": "closing",
+  "variant": "tamat",
+  "dur": 120,
+  "photo": "DSC03903.jpg"
+ },
+ {
+  "kind": "closing",
+  "variant": "johan",
+  "dur": 150,
+  "photo": "w3.jpg",
+  "dir": "winners",
+  "rank": "JOHAN",
+  "team": "MBK PICKLEFLUX A",
+  "prize": "RM 2,000"
+ },
+ {
+  "kind": "closing",
+  "variant": "winner",
+  "dur": 105,
+  "photo": "w3.jpg",
+  "ratio": 1.7778,
+  "rank": "JOHAN",
+  "team": "MBK PICKLEFLUX A"
+ },
+ {
+  "kind": "closing",
+  "variant": "winner",
+  "dur": 90,
+  "photo": "w4.jpg",
+  "ratio": 1.7778,
+  "rank": "JOHAN",
+  "team": "MBK PICKLEFLUX A"
+ },
+ {
+  "kind": "closing",
+  "variant": "winner",
+  "dur": 90,
+  "photo": "w5.jpg",
+  "ratio": 1.7778,
+  "rank": "JOHAN",
+  "team": "MBK PICKLEFLUX A"
+ },
+ {
+  "kind": "closing",
+  "variant": "winner",
+  "dur": 105,
+  "photo": "w1.jpg",
+  "ratio": 2.1642,
+  "rank": "JOHAN",
+  "team": "MBK PICKLEFLUX A"
+ },
+ {
+  "kind": "closing",
+  "variant": "winner",
+  "dur": 105,
+  "photo": "w2.jpg",
+  "ratio": 2.1642,
+  "rank": "JOHAN",
+  "team": "MBK PICKLEFLUX A"
+ },
+ {
+  "kind": "closing",
+  "variant": "terima",
+  "dur": 195,
+  "photo": "group.jpg",
+  "dir": "winners"
+ }
+]
