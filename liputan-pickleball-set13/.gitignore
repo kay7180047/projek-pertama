@@ -54,3 +54,8 @@ public/photos-hd
 out/render*.log
 out/stills
 out/*.mp4
+public/clips
+public/photos-hd
+out/render*.log
+out/stills
+out/*.mp4
