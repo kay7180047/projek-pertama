@@ -117,6 +117,33 @@ def build(out):
             text(im, t, 2.1, 1630, "NEAR YOU", mont(62), GREY, 16)
             return im
 
+        logo_file = f"{HERE}/courtsite.png"  # logo rasmi, jika ada
+        courtsite = None
+        if os.path.exists(logo_file):
+            rgba = Image.open(logo_file).convert("RGBA")
+            courtsite = Image.alpha_composite(Image.new("RGBA", rgba.size, WHITE + (255,)), rgba)
+            courtsite = trim(courtsite.convert("RGB"))
+
+        def scene_promo(t, i):
+            im = Image.new("RGB", (W, H), WHITE)
+            on_white(im, brand, W // 2, 230, 640, ease(t / 0.4))
+            text(im, t, 0.3, 450, "PROMOSI PEMBUKAAN", mont(58), TEAL, 4)
+            if t > 0.6:
+                d = ImageDraw.Draw(im)
+                half = int(450 * ease((t - 0.6) / 0.4))
+                d.rounded_rectangle((W / 2 - half, 540, W / 2 + half, 1010), 40, fill=NAVY)
+            text(im, t, 0.8, 720, "RM10", anton(280), LIME, 6)
+            text(im, t, 1.0, 935, "1 JAM / COURT", anton(80), WHITE, 5)
+            text(im, t, 1.4, 1090, "1 - 14 JANUARI 2027", anton(88), NAVY, 3)
+            text(im, t, 1.6, 1185, "Tertakluk kepada kekosongan gelanggang", mont(36, 600), GREY)
+            text(im, t, 2.1, 1330, "TEMPAH MELALUI APLIKASI", mont(46), NAVY, 3)
+            if courtsite is not None:
+                on_white(im, courtsite, W // 2, 1465, 520, ease((t - 2.3) / 0.4))
+            else:
+                text(im, t, 2.3, 1465, "COURTSITE", anton(130), TEAL, 8)
+            text(im, t, 2.6, 1600, "BERMULA 1.1.2027", mont(48), GREY, 4)
+            return im
+
         def scene_court(t, i):
             im = court(i)
             text(im, t, 0.3, 250, "3 COURT + 1 VIP", anton(130), NAVY, 4)
@@ -141,7 +168,7 @@ def build(out):
             on_white(im, partners, W // 2, 1525, 450, ease((t - 2.4) / 0.5))
             return im
 
-        scenes = [(scene_ball, 135), (scene_flux, 90), (scene_logo, 108), (scene_court, 150), (scene_end, 165)]
+        scenes = [(scene_ball, 135), (scene_flux, 90), (scene_logo, 108), (scene_court, 150), (scene_end, 165), (scene_promo, 180)]
         enc = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
              "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264",
