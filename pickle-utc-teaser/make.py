@@ -88,7 +88,7 @@ def whiten(img):
     return img.point(lambda v: 255 if v >= 244 else v)
 
 
-def build(date_label, out):
+def build(out):
     with tempfile.TemporaryDirectory() as tmp:
         ball = frames("493744457", 3.4, 135, tmp)
         flux = frames("902131170", 0.0, 90, tmp)
@@ -101,8 +101,8 @@ def build(date_label, out):
         def scene_ball(t, i):
             im = ball(i)
             shade(im, 1150, 1650, 150)
-            text(im, t, 0.3, 1300, "ADA YANG BARU", anton(128), WHITE, 3, True)
-            text(im, t, 0.9, 1450, "DI KUANTAN...", anton(128), YELLOW, 3, True)
+            text(im, t, 0.3, 1300, "JOM PICKLEBALL", anton(128), WHITE, 3, True)
+            text(im, t, 0.9, 1450, "DI KUANTAN!", anton(128), YELLOW, 3, True)
             return im
 
         def scene_flux(t, i):
@@ -110,8 +110,7 @@ def build(date_label, out):
 
         def scene_logo(t, i):
             im = whiten(logo(i))
-            text(im, t, 0.2, 400, "GELANGGANG PICKLEBALL", mont(60), NAVY, 2)
-            text(im, t, 0.4, 500, "BAHARU", anton(120), TEAL, 14)
+            text(im, t, 0.2, 460, "GELANGGANG PICKLEBALL", mont(60), NAVY, 2)
             text(im, t, 1.3, 1330, "COMING SOON", anton(150), NAVY, 4)
             text(im, t, 1.7, 1490, "2027", anton(170), TEAL, 18)
             text(im, t, 2.1, 1630, "NEAR YOU", mont(62), GREY, 16)
@@ -120,18 +119,20 @@ def build(date_label, out):
         def scene_end(t, i):
             im = Image.new("RGB", (W, H), WHITE)
             on_white(im, brand, W // 2, 360, 900, ease(t / 0.4))
-            text(im, t, 0.4, 650, "DIBUKA BERMULA", mont(58), GREY, 6)
-            if t > 0.7:
+            text(im, t, 0.4, 590, "SOFT OPENING", mont(58), GREY, 8)
+            text(im, t, 0.6, 710, "1.1.2027", anton(140), NAVY, 6)
+            if t > 1.0:
                 d = ImageDraw.Draw(im)
-                half = int(450 * ease((t - 0.7) / 0.4))
-                d.rounded_rectangle((W / 2 - half, 740, W / 2 + half, 990), 40, fill=NAVY)
-            text(im, t, 0.9, 865, date_label, anton(170), LIME, 6)
-            text(im, t, 1.4, 1110, "BERDEKATAN", mont(52, 600), GREY, 10)
-            text(im, t, 1.6, 1210, "UTC KUANTAN", anton(130), TEAL, 6)
-            on_white(im, partners, W // 2, 1490, 500, ease((t - 2.0) / 0.5))
+                half = int(450 * ease((t - 1.0) / 0.4))
+                d.rounded_rectangle((W / 2 - half, 825, W / 2 + half, 1140), 40, fill=NAVY)
+            text(im, t, 1.2, 895, "GRAND OPENING", mont(52), WHITE, 6)
+            text(im, t, 1.4, 1030, "15.1.2027", anton(170), LIME, 6)
+            text(im, t, 1.9, 1220, "BERDEKATAN", mont(48, 600), GREY, 10)
+            text(im, t, 2.1, 1315, "UTC KUANTAN", anton(120), TEAL, 6)
+            on_white(im, partners, W // 2, 1525, 450, ease((t - 2.4) / 0.5))
             return im
 
-        scenes = [(scene_ball, 135), (scene_flux, 90), (scene_logo, 108), (scene_end, 135)]
+        scenes = [(scene_ball, 135), (scene_flux, 90), (scene_logo, 108), (scene_end, 165)]
         enc = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
              "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264",
@@ -150,5 +151,4 @@ def build(date_label, out):
             sys.exit("ffmpeg gagal")
 
 
-for label, name in [("1.1.2027", "teaser-1jan.mp4"), ("15.1.2027", "teaser-15jan.mp4")]:
-    build(label, f"{HERE}/out/{name}")
+build(f"{HERE}/out/teaser.mp4")
