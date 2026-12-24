@@ -93,6 +93,7 @@ def build(out):
         ball = frames("493744457", 3.4, 135, tmp)
         flux = frames("902131170", 0.0, 90, tmp)
         logo = frames("lv_0", 4.2, 108, tmp)
+        court = frames("272759741", 0.4, 150, tmp)
         partners_src = whiten(frames("375648092", 0.0, 1, tmp)(0))
         brand = trim(whiten(logo(105)))
         # satu pasang logo (MBK + Kesumba) daripada jalur berulang
@@ -116,6 +117,14 @@ def build(out):
             text(im, t, 2.1, 1630, "NEAR YOU", mont(62), GREY, 16)
             return im
 
+        def scene_court(t, i):
+            im = court(i)
+            text(im, t, 0.3, 250, "3 COURT + 1 VIP", anton(130), NAVY, 4)
+            text(im, t, 0.7, 380, "JOM PILIH COURT ANDA", mont(52), TEAL, 3)
+            text(im, t, 1.4, 1520, "VIP LENGKAP DENGAN", mont(50, 600), GREY, 5)
+            text(im, t, 1.6, 1630, "RUANG SOFA", anton(120), NAVY, 6)
+            return im
+
         def scene_end(t, i):
             im = Image.new("RGB", (W, H), WHITE)
             on_white(im, brand, W // 2, 360, 900, ease(t / 0.4))
@@ -132,7 +141,7 @@ def build(out):
             on_white(im, partners, W // 2, 1525, 450, ease((t - 2.4) / 0.5))
             return im
 
-        scenes = [(scene_ball, 135), (scene_flux, 90), (scene_logo, 108), (scene_end, 165)]
+        scenes = [(scene_ball, 135), (scene_flux, 90), (scene_logo, 108), (scene_court, 150), (scene_end, 165)]
         enc = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
              "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264",
